@@ -233,6 +233,25 @@
   }
 
   // -----------------------------
+  // Responsive hero video (lighter file on mobile / data saver)
+  // -----------------------------
+  const heroVideo = document.getElementById('hero-video');
+  const heroSource = heroVideo ? heroVideo.querySelector('source[data-mobile-src]') : null;
+
+  if (heroVideo && heroSource) {
+    const isSmallScreen = window.matchMedia('(max-width: 860px), (max-height: 500px) and (pointer: coarse)').matches;
+    const connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+    const prefersLighterVideo = isSmallScreen || (connection && connection.saveData);
+
+    if (prefersLighterVideo) {
+      heroSource.src = heroSource.dataset.mobileSrc;
+      heroVideo.load();
+      const heroPlay = heroVideo.play();
+      if (heroPlay && typeof heroPlay.catch === 'function') heroPlay.catch(() => {});
+    }
+  }
+
+  // -----------------------------
   // Pause videos when out of view (performance)
   // -----------------------------
   const managedVideos = document.querySelectorAll('video[autoplay]');
